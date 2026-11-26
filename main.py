@@ -24,6 +24,12 @@ def main():
     with open(path, "w", encoding="utf-8") as f:
         f.write(TEXT)
     os.chmod(path, 0o644)
+    # Verify what was written: read it back and confirm it is the text
+    # we intended, complete and non-blank, before the run is judged.
+    with open(path, encoding="utf-8") as f:
+        written = f.read()
+    assert written == TEXT, "entry.txt does not match the intended text"
+    assert written.strip(), "entry.txt must not be only whitespace"
 
 
 if __name__ == "__main__":
